@@ -112,7 +112,7 @@ export default function OpeningSequence({ onStart, onComplete }: { onStart?: () 
             </p>
             <button
               onClick={handleStart}
-              className="mt-4 px-8 py-3 rounded-full border border-white/20 text-xs font-mono tracking-[0.25em] uppercase text-neutral-300 hover:text-white hover:border-amber-400/50 hover:scale-105 transition-all duration-300 bg-white/5 backdrop-blur-sm cursor-none shadow-lg hover:shadow-[0_0_30px_rgba(218,165,32,0.2)]"
+              className="mt-4 px-5 sm:px-8 py-3 max-w-[90vw] rounded-full border border-white/20 text-[11px] sm:text-xs font-mono tracking-[0.15em] sm:tracking-[0.25em] uppercase text-neutral-300 hover:text-white hover:border-amber-400/50 hover:scale-105 transition-all duration-300 bg-white/5 backdrop-blur-sm cursor-none shadow-lg hover:shadow-[0_0_30px_rgba(218,165,32,0.2)]"
               data-cursor="step inside"
             >
               [ Enter The Heart That Built This ]

@@ -267,6 +267,9 @@ function TraditionalWorld({ onRevealed }: { onRevealed: () => void }) {
   }, [revealed, calculateProgress]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {}
     isPointerDownRef.current = true;
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -310,7 +313,7 @@ function TraditionalWorld({ onRevealed }: { onRevealed: () => void }) {
 
       <div 
         ref={containerRef}
-        className="relative w-80 md:w-96 aspect-[3/4] rounded-sm overflow-hidden shadow-2xl border border-white/10 group select-none cursor-none transition-shadow duration-700 hover:shadow-[0_0_50px_rgba(218,165,32,0.15)]"
+        className="relative w-[82vw] max-w-[384px] aspect-[3/4] rounded-sm overflow-hidden shadow-2xl border border-white/10 group select-none cursor-none touch-none transition-shadow duration-700 hover:shadow-[0_0_50px_rgba(218,165,32,0.15)]"
         data-cursor={revealed ? "revealed" : "paint me"}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
@@ -409,6 +412,8 @@ function CinemaWorld({ exhibitPhotos, onFinishArchives }: { exhibitPhotos?: stri
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const isPausedRef = useRef(false);
   const isSteppingRef = useRef(false);
+  const touchResumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scrollAccRef = useRef(0);
 
   const baseFrames = (
     exhibitPhotos && exhibitPhotos.length >= 5
@@ -474,9 +479,15 @@ function CinemaWorld({ exhibitPhotos, onFinishArchives }: { exhibitPhotos?: stri
     let rafId: number;
     const tick = () => {
       if (!isPausedRef.current && !isSteppingRef.current && container) {
-        container.scrollLeft += 2.2;
-        wrapScrollIfNeeded();
-        updateCenterFrame();
+        const speed = window.innerWidth < 640 ? 1.4 : 2.2;
+        scrollAccRef.current += speed;
+        if (scrollAccRef.current >= 1) {
+          const step = Math.floor(scrollAccRef.current);
+          container.scrollLeft += step;
+          scrollAccRef.current -= step;
+          wrapScrollIfNeeded();
+          updateCenterFrame();
+        }
       }
       rafId = requestAnimationFrame(tick);
     };
@@ -485,6 +496,7 @@ function CinemaWorld({ exhibitPhotos, onFinishArchives }: { exhibitPhotos?: stri
 
     return () => {
       clearTimeout(initTimer);
+      if (touchResumeTimerRef.current) clearTimeout(touchResumeTimerRef.current);
       cancelAnimationFrame(rafId);
     };
   }, [updateCenterFrame, wrapScrollIfNeeded]);
@@ -494,7 +506,8 @@ function CinemaWorld({ exhibitPhotos, onFinishArchives }: { exhibitPhotos?: stri
     if (!container) return;
 
     const firstCard = itemRefs.current[0];
-    const stepPx = (firstCard ? firstCard.offsetWidth + 40 : window.innerWidth * 0.28) * direction;
+    const gap = parseFloat(window.getComputedStyle(container).columnGap || "32") || 32;
+    const stepPx = (firstCard ? firstCard.offsetWidth + gap : window.innerWidth * 0.28) * direction;
 
     isSteppingRef.current = true;
     wrapScrollIfNeeded();
@@ -533,33 +546,47 @@ function CinemaWorld({ exhibitPhotos, onFinishArchives }: { exhibitPhotos?: stri
       </div>
 
       <div
-        className="relative w-full group max-w-7xl mx-auto px-4"
-        onMouseEnter={() => { isPausedRef.current = true; }}
-        onMouseLeave={() => { isPausedRef.current = false; }}
+        className="relative w-full group max-w-7xl mx-auto px-2 sm:px-4"
+        onMouseEnter={() => {
+          if (window.matchMedia("(pointer: fine)").matches) isPausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          if (window.matchMedia("(pointer: fine)").matches) isPausedRef.current = false;
+        }}
+        onTouchStart={() => {
+          if (touchResumeTimerRef.current) clearTimeout(touchResumeTimerRef.current);
+          isPausedRef.current = true;
+        }}
+        onTouchEnd={() => {
+          if (touchResumeTimerRef.current) clearTimeout(touchResumeTimerRef.current);
+          touchResumeTimerRef.current = setTimeout(() => {
+            isPausedRef.current = false;
+          }, 1500);
+        }}
       >
         {/* Left Arrow */}
         <button 
           onClick={() => stepCarousel(-1)}
-          className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 flex items-center justify-center rounded-full bg-black/60 text-neutral-300 hover:text-white hover:bg-black/90 backdrop-blur-md transition-all border border-white/10 shadow-xl cursor-none"
+          className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/70 text-neutral-300 hover:text-white hover:bg-black/90 backdrop-blur-md transition-all border border-white/10 shadow-xl cursor-none"
           data-cursor="scroll left"
           aria-label="Previous frame"
         >
-          <span className="font-mono text-xl leading-none -ml-0.5">{"<"}</span>
+          <span className="font-mono text-base md:text-xl leading-none -ml-0.5">{"<"}</span>
         </button>
 
         {/* Right Arrow */}
         <button 
           onClick={() => stepCarousel(1)}
-          className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 flex items-center justify-center rounded-full bg-black/60 text-neutral-300 hover:text-white hover:bg-black/90 backdrop-blur-md transition-all border border-white/10 shadow-xl cursor-none"
+          className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/70 text-neutral-300 hover:text-white hover:bg-black/90 backdrop-blur-md transition-all border border-white/10 shadow-xl cursor-none"
           data-cursor="scroll right"
           aria-label="Next frame"
         >
-          <span className="font-mono text-xl leading-none ml-0.5">{">"}</span>
+          <span className="font-mono text-base md:text-xl leading-none ml-0.5">{">"}</span>
         </button>
 
         {/* Edge fade vignettes for seamless marquee look */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-20 md:w-32 bg-gradient-to-r from-neutral-950 to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 md:w-32 bg-gradient-to-l from-neutral-950 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 md:w-32 bg-gradient-to-r from-neutral-950 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 md:w-32 bg-gradient-to-l from-neutral-950 to-transparent z-10" />
 
         {/* Infinite Horizontal Film Strip (Center frame in color, others B&W) */}
         <div 
@@ -568,11 +595,11 @@ function CinemaWorld({ exhibitPhotos, onFinishArchives }: { exhibitPhotos?: stri
             wrapScrollIfNeeded();
             updateCenterFrame();
           }}
-          className="w-full flex overflow-x-auto scrollbar-hide py-12 gap-8 md:gap-10"
+          className="w-full flex overflow-x-auto scrollbar-hide py-10 md:py-12 gap-8 md:gap-10"
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
           {filmFrames.map((frame, index) => {
-            const isCenter = centerIndex === index;
+            const isCenter = (centerIndex % baseFrames.length) === (index % baseFrames.length);
             return (
               <div 
                 key={frame.key}
@@ -615,6 +642,13 @@ function CinemaWorld({ exhibitPhotos, onFinishArchives }: { exhibitPhotos?: stri
             );
           })}
         </div>
+      </div>
+
+      {/* Active frame caption for mobile/tablet touch devices (no hover) */}
+      <div className="lg:hidden mt-4 px-6 max-w-md text-center min-h-[2.5rem] flex items-center justify-center">
+        <p className="font-serif italic text-sm text-neutral-300 transition-opacity duration-300">
+          {filmFrames[centerIndex] ? (PHOTO_CAPTIONS[filmFrames[centerIndex].url] ?? "") : ""}
+        </p>
       </div>
 
       {/* Button to proceed to the Finale once ready */}

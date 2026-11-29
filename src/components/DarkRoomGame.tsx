@@ -62,10 +62,10 @@ export default function DarkRoomGame({ photos, onComplete }: { photos?: string[]
   };
 
   return (
-    <div className="relative w-full min-h-screen bg-black flex flex-col items-center justify-center overflow-hidden py-20">
+    <div className="relative w-full min-h-dvh bg-black flex flex-col items-center justify-center overflow-hidden py-16 md:py-20 px-4">
       
       {/* Subtle spotlight effect */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] md:w-[800px] h-[500px] md:h-[800px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
 
       {step < 5 ? (
         <div className="relative z-10 flex flex-col items-center w-full max-w-5xl">
@@ -73,34 +73,34 @@ export default function DarkRoomGame({ photos, onComplete }: { photos?: string[]
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-serif text-neutral-300 mb-16 text-center"
+            className="text-3xl md:text-5xl font-serif text-neutral-300 mb-6 md:mb-14 text-center"
           >
             Let&apos;s narrow this down.
           </motion.h2>
 
-          <div className="relative w-full h-[600px] flex items-center justify-center">
-            
-            {/* The keep pile indicator */}
-            <div className="absolute top-0 right-10 flex flex-col items-end gap-2 opacity-30">
-              <span className="font-mono text-xs tracking-widest text-neutral-500">KEEPERS [{selections.length}/5]</span>
-              <div className="flex gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <div key={i} className={`w-2 h-2 rounded-full ${i < selections.length ? 'bg-white' : 'bg-neutral-800'}`} />
-                ))}
-              </div>
+          {/* The keep pile indicator */}
+          <div className="mb-8 md:mb-0 md:absolute md:top-2 md:right-6 flex flex-col items-center md:items-end gap-2 opacity-40">
+            <span className="font-mono text-xs tracking-widest text-neutral-400">KEEPERS [{selections.length}/5]</span>
+            <div className="flex gap-1.5">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <div key={i} className={`w-2 h-2 rounded-full ${i < selections.length ? 'bg-white' : 'bg-neutral-800'}`} />
+              ))}
             </div>
+          </div>
+
+          <div className="relative w-full min-h-[280px] sm:min-h-[420px] md:min-h-[460px] flex items-center justify-center gap-4 sm:gap-10 md:gap-14">
 
             <AnimatePresence mode="popLayout">
               {leftPhoto && (
                 <motion.div
                   key={`left-${leftPhoto.id}`}
                   data-cursor="pick this"
-                  initial={{ opacity: 0, x: -100, rotate: -15, y: 50 }}
-                  animate={{ opacity: 1, x: -120, rotate: -5, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.8, x: 200, y: -200 }} // flies to keeper pile if chosen, drops if not
+                  initial={{ opacity: 0, x: -40, rotate: -10, y: 30 }}
+                  animate={{ opacity: 1, x: 0, rotate: -3, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.8, y: -120 }}
                   transition={{ type: "spring", stiffness: 200, damping: 25 }}
                   onClick={() => handlePick('left')}
-                  className="absolute w-64 h-96 bg-[#111] rounded-sm shadow-2xl hover:z-20 hover:scale-105 hover:rotate-0 transition-all duration-300 border border-white/5"
+                  className="relative w-[42vw] max-w-64 aspect-[2/3] bg-[#111] rounded-sm shadow-2xl hover:z-20 hover:scale-105 hover:rotate-0 transition-all duration-300 border border-white/5 overflow-hidden"
                   style={{ cursor: "none" }}
                 >
                   <Image
@@ -119,12 +119,12 @@ export default function DarkRoomGame({ photos, onComplete }: { photos?: string[]
                 <motion.div
                   key={`right-${rightPhoto.id}`}
                   data-cursor="pick this"
-                  initial={{ opacity: 0, x: 100, rotate: 15, y: 50 }}
-                  animate={{ opacity: 1, x: 120, rotate: 5, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.8, x: 200, y: -200 }} 
+                  initial={{ opacity: 0, x: 40, rotate: 10, y: 30 }}
+                  animate={{ opacity: 1, x: 0, rotate: 3, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.8, y: -120 }}
                   transition={{ type: "spring", stiffness: 200, damping: 25 }}
                   onClick={() => handlePick('right')}
-                  className="absolute w-64 h-96 bg-[#111] rounded-sm shadow-2xl hover:z-20 hover:scale-105 hover:rotate-0 transition-all duration-300 border border-white/5"
+                  className="relative w-[42vw] max-w-64 aspect-[2/3] bg-[#111] rounded-sm shadow-2xl hover:z-20 hover:scale-105 hover:rotate-0 transition-all duration-300 border border-white/5 overflow-hidden"
                   style={{ cursor: "none" }}
                 >
                   <Image
@@ -210,10 +210,15 @@ export default function DarkRoomGame({ photos, onComplete }: { photos?: string[]
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
-              className="relative w-full max-w-md max-h-[80vh] aspect-[3/4] bg-[#111] rounded-sm overflow-hidden shadow-2xl z-10 border border-white/10"
+              className="relative bg-[#111] rounded-sm overflow-hidden shadow-2xl z-10 border border-white/10"
               onClick={() => setSelectedRukkuPhoto(null)}
               data-cursor="close"
-              style={{ cursor: "none" }}
+              style={{
+                cursor: "none",
+                height: "min(68dvh, 520px)",
+                maxWidth: "85vw",
+                aspectRatio: "3/4",
+              }}
             >
               <Image
                 src={selectedRukkuPhoto.url}

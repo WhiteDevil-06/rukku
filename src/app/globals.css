@@ -31,3 +31,9 @@ body {
 nextjs-portal {
   display: none !important;
 }
+
+@media (pointer: coarse) {
+  .cursor-none {
+    cursor: auto !important;
+  }
+}

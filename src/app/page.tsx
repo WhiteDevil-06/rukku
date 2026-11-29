@@ -34,7 +34,7 @@ export default function Home() {
   }, [archivesComplete]);
 
   return (
-    <main className="min-h-screen bg-neutral-950 text-neutral-50 w-full">
+    <main className="min-h-dvh bg-neutral-950 text-neutral-50 w-full overflow-x-hidden">
       <AudioPlayer shouldPlay={introComplete} />
       {!introComplete ? (
         <OpeningSequence

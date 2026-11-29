@@ -82,11 +82,11 @@ export default function Playground({ photos }: { photos?: string[] }) {
       </div>
 
       {/* Balanced Personal Diary Masonry */}
-      <div className="flex gap-5 md:gap-7 items-start">
+      <div className="flex gap-3.5 sm:gap-5 md:gap-7 items-start">
         {columns.map((col, colIdx) => (
           <div
             key={`col-${colIdx}`}
-            className={`flex-1 flex flex-col gap-6 md:gap-8 ${colIdx % 2 === 1 ? "mt-6 md:mt-10" : ""}`}
+            className={`flex-1 flex flex-col gap-4 sm:gap-6 md:gap-8 ${colIdx % 2 === 1 ? "mt-5 sm:mt-6 md:mt-10" : ""}`}
           >
             {col.map((photo) => (
               <motion.div
@@ -107,7 +107,7 @@ export default function Playground({ photos }: { photos?: string[] }) {
                   delay: Math.min(photo.id * 0.015, 0.6),
                 }}
                 onClick={() => setSelectedPhoto(photo)}
-                className="relative bg-[#151412] p-2 pb-6 rounded-xs shadow-[0_14px_35px_rgba(0,0,0,0.65)] border border-white/10 z-0 transition-shadow duration-300 hover:shadow-[0_20px_45px_rgba(0,0,0,0.9)] hover:border-amber-200/20"
+                className="relative bg-[#151412] p-1.5 pb-5 sm:p-2 sm:pb-6 rounded-xs shadow-[0_14px_35px_rgba(0,0,0,0.65)] border border-white/10 z-0 transition-shadow duration-300 hover:shadow-[0_20px_45px_rgba(0,0,0,0.9)] hover:border-amber-200/20"
                 style={{ cursor: "none" }}
               >
                 <div
@@ -158,7 +158,7 @@ export default function Playground({ photos }: { photos?: string[] }) {
               <div
                 className="relative overflow-hidden bg-neutral-900 rounded-xs"
                 style={{
-                  height: "min(70vh, 580px)",
+                  height: "min(62dvh, 540px)",
                   maxWidth: "82vw",
                   aspectRatio: selectedPhoto.aspectRatio,
                 }}

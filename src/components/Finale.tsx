@@ -56,7 +56,7 @@ export default function Finale() {
   return (
     <div 
       ref={containerRef} 
-      className={`relative w-full h-screen min-h-[600px] max-h-screen overflow-hidden bg-neutral-950 flex flex-col items-center justify-center z-50 px-4`}
+      className={`relative w-full min-h-dvh md:h-dvh md:max-h-dvh overflow-y-auto md:overflow-hidden bg-neutral-950 flex flex-col items-center justify-center z-50 px-4 py-12 md:py-0`}
     >
       
       <AnimatePresence mode="wait">
@@ -108,22 +108,22 @@ export default function Finale() {
             {/* Soft background glow */}
             <div className="absolute w-[600px] h-[600px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
 
-            <div className="relative w-80 md:w-96 aspect-[3/4] bg-neutral-100 p-4 pb-16 shadow-2xl rotate-1 flex flex-col items-center justify-center cursor-none" data-cursor="yes?">
+            <div className="relative w-[84vw] max-w-[360px] md:max-w-96 aspect-[3/4] bg-neutral-100 p-4 pb-16 shadow-2xl rotate-1 flex flex-col items-center justify-center cursor-none" data-cursor="yes?">
               
               {/* The empty photo area */}
-              <div className="w-full flex-grow bg-neutral-900 border border-neutral-800 flex flex-col items-center justify-center p-6 text-center gap-6 shadow-inner">
+              <div className="w-full flex-grow bg-neutral-900 border border-neutral-800 flex flex-col items-center justify-center p-5 sm:p-6 text-center gap-5 sm:gap-6 shadow-inner">
                 
                 <p className="font-serif text-neutral-300 text-base md:text-lg italic">
                   "I know this is a bit much for a birthday wish. But could I meet you once?"
                 </p>
 
-                <div className="flex gap-4">
+                <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
                   <motion.button
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 2, duration: 1 }}
                     onClick={handleYes}
-                    className="px-6 py-2 bg-white text-black font-mono text-xs md:text-sm tracking-widest uppercase hover:scale-105 transition-transform duration-300 rounded-sm"
+                    className="px-4 sm:px-6 py-2 bg-white text-black font-mono text-[11px] sm:text-xs md:text-sm tracking-widest uppercase hover:scale-105 transition-transform duration-300 rounded-sm"
                   >
                     YES
                   </motion.button>
@@ -133,7 +133,7 @@ export default function Finale() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 2.2, duration: 1 }}
                     onClick={handleYes}
-                    className="px-6 py-2 border border-white/20 text-white font-mono text-xs md:text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-colors duration-300 rounded-sm"
+                    className="px-4 sm:px-6 py-2 border border-white/20 text-white font-mono text-[11px] sm:text-xs md:text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-colors duration-300 rounded-sm"
                   >
                     ABSOLUTELY YES
                   </motion.button>
@@ -204,7 +204,7 @@ export default function Finale() {
               </motion.div>
             </motion.div>
 
-            {/* Twitter / X Handle pinned neatly to the bottom-right corner of Finale */}
+            {/* Twitter / X Handle: inline on mobile, bottom-right corner on desktop */}
             <motion.a 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -212,7 +212,7 @@ export default function Finale() {
               href="https://twitter.com/name_is_rr" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="absolute bottom-6 right-8 z-[110] font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-neutral-500 hover:text-neutral-200 transition-colors cursor-none px-3 py-1.5 rounded-full bg-neutral-900/40 border border-white/5 backdrop-blur-sm"
+              className="mt-6 sm:mt-0 sm:absolute sm:bottom-6 sm:right-8 z-[110] font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-neutral-500 hover:text-neutral-200 transition-colors cursor-none px-3 py-1.5 rounded-full bg-neutral-900/40 border border-white/5 backdrop-blur-sm"
               data-cursor="contact"
             >
               [ TWITTER / X: @name_is_rr ]

@@ -5,12 +5,17 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export default function CustomCursor() {
   const [mounted, setMounted] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [cursorText, setCursorText] = useState<string | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isLight, setIsLight] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      setIsTouch(true);
+      return;
+    }
     setMounted(true);
     let lastX = 0;
     let lastY = 0;
@@ -82,7 +87,7 @@ export default function CustomCursor() {
     };
   }, []);
 
-  if (!mounted) return null;
+  if (!mounted || isTouch) return null;
 
   const isLongCaption = Boolean(cursorText && cursorText.length > 22);
 
