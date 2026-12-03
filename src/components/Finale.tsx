@@ -114,7 +114,7 @@ export default function Finale() {
               <div className="w-full flex-grow bg-neutral-900 border border-neutral-800 flex flex-col items-center justify-center p-5 sm:p-6 text-center gap-5 sm:gap-6 shadow-inner">
                 
                 <p className="font-serif text-neutral-300 text-base md:text-lg italic">
-                  "I know this is a bit much for a birthday wish. But could I meet you once?"
+                  "1,300 photos of you on my screen, and somehow none of them are with me. Can we fix that?"
                 </p>
 
                 <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
@@ -135,14 +135,14 @@ export default function Finale() {
                     onClick={handleYes}
                     className="px-4 sm:px-6 py-2 border border-white/20 text-white font-mono text-[11px] sm:text-xs md:text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-colors duration-300 rounded-sm"
                   >
-                    ABSOLUTELY YES
+                    I THOUGHT YOU&apos;D NEVER ASK
                   </motion.button>
                 </div>
               </div>
 
               {/* Hand-written text space on polaroid */}
-              <div className="absolute bottom-6 font-serif text-neutral-400 italic text-lg">
-                10.12.2026
+              <div className="absolute bottom-6 font-serif text-neutral-500 italic text-base sm:text-lg">
+                to be developed.. soon ...
               </div>
             </div>
           </motion.div>
