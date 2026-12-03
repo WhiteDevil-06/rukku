@@ -4,11 +4,81 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import confetti from "canvas-confetti";
 
+const POLAROID_COMBOS = [
+  {
+    quote: "1,300 photos of you on my screen, and somehow none of them are with me. Can we fix that?",
+    btn1: "YES",
+    btn2: "I THOUGHT YOU'D NEVER ASK",
+    note: "to be developed.. soon ...",
+  },
+  {
+    quote: "I promise I'm even better company in person than I am at making websites. Coffee sometime?",
+    btn1: "YES",
+    btn2: "ONLY IF YOU'RE BUYING",
+    note: "save a seat — 10.12",
+  },
+  {
+    quote: "Every great film needs one last frame. Let me take this one with you—just one day?",
+    btn1: "ROLL CAMERA",
+    btn2: "DEFINITELY YES",
+    note: "the missing frame ...",
+  },
+  {
+    quote: "Okay, I built a whole world just to get your attention. Now that I have it... can I meet you once?",
+    btn1: "FINE, YES",
+    btn2: "TRYING NOT TO SMILE, YES",
+    note: "worth a shot — 10.12",
+  },
+  {
+    quote: "I kept this frame empty on purpose. Be the reason it finally gets filled?",
+    btn1: "YES",
+    btn2: "LET'S MAKE IT HAPPEN",
+    note: "reserved for us ...",
+  },
+  {
+    quote: "65 photos, 1 song, and a whole website later... I still just want one real conversation with you.",
+    btn1: "COUNT ME IN",
+    btn2: "HOW COULD I SAY NO?",
+    note: "our turn soon — 10.12",
+  },
+  {
+    quote: "Warning: saying yes to this might result in me smiling like an idiot for a whole week. Still in?",
+    btn1: "WORTH IT, YES",
+    btn2: "ALREADY SMILING",
+    note: "pending your smile — 10.12",
+  },
+  {
+    quote: "I could've just wished you like everyone else, but honestly? You're worth the extra effort. Meet me once?",
+    btn1: "YES",
+    btn2: "HOW SWEET, YES",
+    note: "a date to remember ...",
+  },
+  {
+    quote: "They say shooters shoot, so here I am—building a whole gallery just to ask you out. Your move.",
+    btn1: "CHECKMATE, YES",
+    btn2: "SMOOTH, OKAY YES",
+    note: "your move — 10.12",
+  },
+  {
+    quote: "All 50 moments were pretty, but I think our first real hello would beat all of them. What do you say?",
+    btn1: "LET'S SAY HELLO",
+    btn2: "ABSOLUTELY YES",
+    note: "chapter one — 10.12",
+  },
+];
+
 export default function Finale() {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.5 });
   
   const [step, setStep] = useState(0);
+  const [comboIndex, setComboIndex] = useState(0);
+
+  useEffect(() => {
+    setComboIndex(Math.floor(Math.random() * POLAROID_COMBOS.length));
+  }, []);
+
+  const polaroid = POLAROID_COMBOS[comboIndex];
 
   useEffect(() => {
     if (!isInView) return;
@@ -114,7 +184,7 @@ export default function Finale() {
               <div className="w-full flex-grow bg-neutral-900 border border-neutral-800 flex flex-col items-center justify-center p-5 sm:p-6 text-center gap-5 sm:gap-6 shadow-inner">
                 
                 <p className="font-serif text-neutral-300 text-base md:text-lg italic">
-                  "1,300 photos of you on my screen, and somehow none of them are with me. Can we fix that?"
+                  &ldquo;{polaroid.quote}&rdquo;
                 </p>
 
                 <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
@@ -125,7 +195,7 @@ export default function Finale() {
                     onClick={handleYes}
                     className="px-4 sm:px-6 py-2 bg-white text-black font-mono text-[11px] sm:text-xs md:text-sm tracking-widest uppercase hover:scale-105 transition-transform duration-300 rounded-sm"
                   >
-                    YES
+                    {polaroid.btn1}
                   </motion.button>
 
                   <motion.button
@@ -135,14 +205,14 @@ export default function Finale() {
                     onClick={handleYes}
                     className="px-4 sm:px-6 py-2 border border-white/20 text-white font-mono text-[11px] sm:text-xs md:text-sm tracking-widest uppercase hover:bg-white hover:text-black transition-colors duration-300 rounded-sm"
                   >
-                    I THOUGHT YOU&apos;D NEVER ASK
+                    {polaroid.btn2}
                   </motion.button>
                 </div>
               </div>
 
               {/* Hand-written text space on polaroid */}
               <div className="absolute bottom-6 font-serif text-neutral-500 italic text-base sm:text-lg">
-                to be developed.. soon ...
+                {polaroid.note}
               </div>
             </div>
           </motion.div>
