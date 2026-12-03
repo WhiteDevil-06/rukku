@@ -44,12 +44,23 @@ export default function Playground({ photos }: { photos?: string[] }) {
     }));
   }, [photos]);
 
-  // Distribute evenly across columns for balanced masonry with no empty bottom holes
+  // Distribute photos into whichever column is currently shortest so all columns end evenly
   const columns = useMemo(() => {
     const cols: PhotoItem[][] = Array.from({ length: colCount }, () => []);
-    photoItems.forEach((item, idx) => {
-      cols[idx % colCount].push(item);
+    const heights = Array.from({ length: colCount }, (_, c) => (c % 2 === 1 ? 0.15 : 0));
+
+    photoItems.forEach((item) => {
+      let shortestCol = 0;
+      for (let c = 1; c < colCount; c++) {
+        if (heights[c] < heights[shortestCol]) {
+          shortestCol = c;
+        }
+      }
+      cols[shortestCol].push(item);
+      const [w, h] = item.aspectRatio.split("/").map(Number);
+      heights[shortestCol] += h / w + 0.18;
     });
+
     return cols;
   }, [photoItems, colCount]);
 
